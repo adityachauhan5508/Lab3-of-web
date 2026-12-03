@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Personal portfolio of Aditya Chauhan, a student interested in web development and technology.">
+    <title>Aditya Chauhan | Personal Portfolio</title>
+
+    <style>
+        /* Basic page settings */
+        :root {
+            --dark: #101828;
+            --dark-light: #1d2939;
+            --green: #10b981;
+            --green-light: #d1fae5;
+            --white: #ffffff;
+            --light: #f6f8fb;
+            --text: #344054;
+            --muted: #667085;
+            --border: #e4e7ec;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            color: var(--dark);
+            line-height: 1.6;
+            background: var(--white);
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+        .container {
+            width: min(1120px, 88%);
+            margin: 0 auto;
+        }
+
+        .section {
+            padding: 90px 0;
+        }
+
+        .section-heading {
+            margin-bottom: 38px;
+        }
+
+        .section-heading h2 {
+            margin: 5px 0 10px;
+            font-size: clamp(28px, 4vw, 36px);
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            margin: 0;
+        }
+
+        .eyebrow {
+            color: #059669;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin: 0;
+        }
+
+        /* Navigation bar */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
+            padding: 18px 6%;
+            background: var(--dark);
+            box-shadow: 0 4px 15px #10182820;
+        }
+
+        .logo {
+            color: var(--green-light);
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+            gap: 22px;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            font-size: 15px;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--green);
+        }
+
+        /* Hero section */
+        #home {
+            background: var(--dark);
+            color: var(--white);
+            min-height: 590px;
+            display: flex;
+            align-items: center;
+            padding: 75px 0;
+            overflow: hidden;
+        }
+
+        .hero-layout {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 55px;
+        }
+
+        .hero-text {
+            flex: 1 1 550px;
+            animation: fadeUp 1s ease both;
+        }
+
+        .hello {
+            color: var(--green);
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+
+        .hero-text h1 {
+            font-size: clamp(38px, 6vw, 58px);
+            line-height: 1.15;
+            margin: 0 0 12px;
+        }
+
+        .developer {
+            color: var(--green);
+            animation: colorChange 4s ease-in-out infinite;
+        }
+
+        .hero-text p {
+            color: #d0d5dd;
+            max-width: 590px;
+            font-size: 17px;
+            margin: 20px 0 28px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 12px 21px;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease;
+        }
+
+        .button-primary {
+            background: var(--green);
+            color: #052e24;
+        }
+
+        .button-secondary {
+            border: 1px solid #98a2b3;
+            color: var(--white);
+        }
+
+        .button:hover {
+            transform: translateY(-4px);
+        }
+
+        .button-primary:hover {
+            background: #34d399;
+        }
+
+        .button-secondary:hover {
+            background: var(--white);
+            color: var(--dark);
+        }
+
+        .profile-wrap {
+            flex: 0 0 310px;
+            display: flex;
+            justify-content: center;
+            position: relative;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .profile-image {
+            width: 290px;
+            height: 350px;
+            object-fit: cover;
+            object-position: center 25%;
+            border: 7px solid var(--green-light);
+            border-radius: 24px;
+            box-shadow: 0 15px 45px #00000045;
+        }
+
+        .profile-badge {
+            position: absolute;
+            bottom: 18px;
+            right: -5px;
+            background: #fbbf24;
+            color: var(--dark);
+            padding: 10px 15px;
+            border-radius: 9px;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        /* Welcome cards */
+        .welcome-section {
+            background: var(--white);
+        }
+
+        .welcome-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .welcome-card,
+        .skill-card,
+        .project-card,
+        .fact-card,
+        .timeline-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 25px;
+            box-shadow: 0 5px 18px #1018280b;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .welcome-card:hover,
+        .skill-card:hover,
+        .project-card:hover,
+        .timeline-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 28px #10182818;
+        }
+
+        .card-icon {
+            font-size: 32px;
+        }
+
+        .welcome-card h3,
+        .skill-card h3,
+        .project-card h3 {
+            margin: 12px 0 8px;
+        }
+
+        .welcome-card p,
+        .skill-card p,
+        .project-card p {
+            color: var(--muted);
+            margin: 0;
+        }
+
+        .card-link {
+            display: inline-block;
+            margin-top: 18px;
+            color: #047857;
+            font-weight: bold;
+        }
+
+        /* About section */
+        #about-section {
+            background: var(--light);
+        }
+
+        .about-layout {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 35px;
+            align-items: start;
+        }
+
+        .about-story p {
+            color: var(--text);
+            margin: 0 0 16px;
+        }
+
+        .hobby-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .hobby-list span,
+        .tag {
+            display: inline-block;
+            background: var(--green-light);
+            color: #065f46;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .fact-card h3 {
+            margin-top: 0;
+        }
+
+        .fact-card p {
+            margin: 12px 0;
+            color: var(--text);
+        }
+
+        /* Skills section */
+        #skills-section {
+            background: var(--white);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .skill-card {
+            padding: 22px;
+        }
+
+        .skill-label {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin: 18px 0 8px;
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .progress {
+            height: 9px;
+            overflow: hidden;
+            border-radius: 20px;
+            background: #e4e7ec;
+        }
+
+        .progress-bar {
+            width: var(--level);
+            height: 100%;
+            background: var(--green);
+            border-radius: 20px;
+            animation: growBar 1.5s ease both;
+        }
+
+        /* Projects section */
+        #projects-section {
+            background: var(--light);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .project-number {
+            display: inline-block;
+            margin-top: 14px;
+            color: #047857;
+            background: var(--green-light);
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .project-card .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 18px;
+        }
+
+        /* Achievements section */
+        #achievements-section {
+            background: var(--white);
+        }
+
+        .timeline {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .timeline-card {
+            border-left: 4px solid var(--green);
+        }
+
+        .timeline-card h3 {
+            margin: 0 0 8px;
+        }
+
+        .timeline-card p {
+            color: var(--muted);
+            margin: 0 0 10px;
+        }
+
+        .timeline-card small {
+            color: #047857;
+            font-weight: bold;
+        }
+
+        /* Contact section */
+        #contact-section {
+            background: var(--light);
+        }
+
+        .contact-layout {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 35px;
+            align-items: start;
+        }
+
+        .contact-info,
+        .contact-form {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 28px;
+        }
+
+        .contact-info p {
+            color: var(--text);
+            overflow-wrap: anywhere;
+        }
+
+        .contact-info a {
+            color: #047857;
+            font-weight: bold;
+        }
+
+        .contact-form h3,
+        .contact-info h3 {
+            margin-top: 0;
+        }
+
+        .contact-form label {
+            display: block;
+            margin: 14px 0 6px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d0d5dd;
+            border-radius: 7px;
+            font: inherit;
+        }
+
+        .contact-form textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: 2px solid #a7f3d0;
+            border-color: var(--green);
+        }
+
+        .contact-form button {
+            border: 0;
+            cursor: pointer;
+            font: inherit;
+            margin-top: 18px;
+        }
+
+        /* Footer */
+        footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
+            padding: 25px 6%;
+            background: var(--dark);
+            color: var(--white);
+        }
+
+        footer p {
+            color: #d0d5dd;
+            margin: 0;
+            font-size: 14px;
+        }
+
+        #back-to-top {
+            color: var(--green-light);
+            font-weight: bold;
+        }
+
+        /* CSS animations - no separate animation file is needed */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-12px);
+            }
+        }
+
+        @keyframes colorChange {
+
+            0%,
+            100% {
+                color: #10b981;
+            }
+
+            50% {
+                color: #60a5fa;
+            }
+        }
+
+        @keyframes growBar {
+            from {
+                width: 0;
+            }
+
+            to {
+                width: var(--level);
+            }
+        }
+
+        /* Tablet screen */
+        @media (max-width: 900px) {
+            .navbar {
+                justify-content: center;
+            }
+
+            .nav-links {
+                justify-content: center;
+            }
+
+            .hero-layout {
+                gap: 30px;
+            }
+
+            .profile-wrap {
+                flex-basis: 260px;
+            }
+
+            .profile-image {
+                width: 250px;
+                height: 310px;
+            }
+
+            .skills-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Mobile screen */
+        @media (max-width: 650px) {
+            .container {
+                width: 90%;
+            }
+
+            .navbar {
+                position: relative;
+                padding: 16px 5%;
+            }
+
+            .nav-links {
+                gap: 12px 16px;
+            }
+
+            .nav-links a {
+                font-size: 14px;
+            }
+
+            #home {
+                padding: 55px 0;
+            }
+
+            .hero-layout {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero-text {
+                flex-basis: auto;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .profile-wrap {
+                flex-basis: auto;
+                margin-top: 15px;
+            }
+
+            .profile-image {
+                width: 230px;
+                height: 280px;
+            }
+
+            .welcome-grid,
+            .about-layout,
+            .skills-grid,
+            .projects-grid,
+            .timeline,
+            .contact-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .section {
+                padding: 65px 0;
+            }
+
+            footer {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        /* Respect visitors who prefer reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body id="top">
+
+    <!-- Header and navigation -->
+    <header class="navbar">
+        <a href="#home" class="logo">Aditya.dev</a>
+
+        <nav class="nav-links" aria-label="Main navigation">
+            <a href="#home">Home</a>
+            <a href="#about-section">About</a>
+            <a href="#skills-section">Skills</a>
+            <a href="#projects-section">Projects</a>
+            <a href="#achievements-section">Achievements</a>
+            <a href="#contact-section">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Hero section -->
+        <section id="home">
+            <div class="container hero-layout">
+
+                <div class="hero-text">
+                    <div class="hello">HELLO, WORLD! 👋</div>
+
+                    <h1>
+                        I'm Aditya Chauhan,<br>
+                        <span class="developer">a Student Developer.</span>
+                    </h1>
+
+                    <p>
+                        I am a BCA student specializing in Artificial Intelligence
+                        and Data Science. I enjoy learning technology, building
+                        websites, and turning creative ideas into useful projects.
+                    </p>
+
+                    <div class="hero-buttons">
+                        <a href="#projects-section" class="button button-primary">
+                            View My Projects ↗
+                        </a>
+
+                        <a href="#about-section" class="button button-secondary">
+                            About Me
+                        </a>
+                    </div>
+                </div>
+
+                <div class="profile-wrap">
+                    <img class="profile-image" src="profile.webp" alt="Portrait of Aditya Chauhan">
+
+                    <span class="profile-badge">Future Developer ✨</span>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Welcome cards -->
+        <section class="section welcome-section">
+            <div class="container">
+
+                <div class="section-heading">
+                    <p class="eyebrow">WELCOME TO MY PORTFOLIO</p>
+                    <h2>A little about what I do</h2>
+                    <p>Explore my learning journey, skills, and practice projects.</p>
+                </div>
+
+                <div class="welcome-grid">
+
+                    <article class="welcome-card">
+                        <div class="card-icon">🎓</div>
+                        <h3>My Story</h3>
+                        <p>Discover my education, interests, and goals.</p>
+                        <a class="card-link" href="#about-section">Know Me ↗</a>
+                    </article>
+
+                    <article class="welcome-card">
+                        <div class="card-icon">💻</div>
+                        <h3>My Work</h3>
+                        <p>Explore the websites and ideas I have practised.</p>
+                        <a class="card-link" href="#projects-section">Explore Projects ↗</a>
+                    </article>
+
+                    <article class="welcome-card">
+                        <div class="card-icon">🏆</div>
+                        <h3>My Progress</h3>
+                        <p>See the milestones in my learning journey.</p>
+                        <a class="card-link" href="#achievements-section">View Progress ↗</a>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+        <!-- About section -->
+        <section class="section" id="about-section">
+            <div class="container">
+
+                <div class="section-heading">
+                    <p class="eyebrow">GET TO KNOW ME</p>
+                    <h2>About Me 👋</h2>
+                    <p>A student who enjoys learning and creating with technology.</p>
+                </div>
+
+                <div class="about-layout">
+
+                    <div class="about-story">
+                        <h3>My Story</h3>
+
+                        <p>
+                            Hi! I'm Aditya Chauhan. I am pursuing BCA with a
+                            specialization in Artificial Intelligence and Data
+                            Science. I am interested in how technology works
+                            and how websites and software are created.
+                        </p>
+
+                        <p>
+                            I am building my foundation in HTML, CSS,
+                            programming, and problem-solving. I believe regular
+                            practice and learning from mistakes help me improve
+                            step by step.
+                        </p>
+
+                        <h3>My Interests</h3>
+
+                        <div class="hobby-list">
+                            <span>💻 Coding</span>
+                            <span>🤖 Artificial Intelligence</span>
+                            <span>🎨 Web Design</span>
+                            <span>📚 Learning</span>
+                        </div>
+                    </div>
+
+                    <aside class="fact-card">
+                        <h3>Quick Facts</h3>
+
+                        <p>🎓 <strong>Course:</strong> BCA - AI &amp; DS</p>
+                        <p>📍 <strong>City:</strong> Gurugram</p>
+                        <p>💡 <strong>Interest:</strong> Technology</p>
+                        <p>🌱 <strong>Currently:</strong> Learning web development</p>
+                        <p>🎯 <strong>Goal:</strong> Build useful projects</p>
+                    </aside>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills section -->
+        <section class="section" id="skills-section">
+            <div class="container">
+
+                <div class="section-heading">
+                    <p class="eyebrow">WHAT I'M LEARNING</p>
+                    <h2>My Skills 🚀</h2>
+                    <p>
+                        These are the skills I am learning and practising.
+                        The progress bars are illustrative.
+                    </p>
+                </div>
+
+                <div class="skills-grid">
+
+                    <article class="skill-card">
+                        <div class="card-icon">🌐</div>
+                        <h3>HTML</h3>
+                        <p>Creating the structure of webpages using HTML elements.</p>
+
+                        <div class="skill-label">
+                            <span>Learning</span>
+                            <span>85%</span>
+                        </div>
+
+                        <div class="progress">
+                            <div class="progress-bar" style="--level: 85%"></div>
+                        </div>
+                    </article>
+
+                    <article class="skill-card">
+                        <div class="card-icon">🎨</div>
+                        <h3>CSS</h3>
+                        <p>Styling webpages with colours, spacing, and layouts.</p>
+
+                        <div class="skill-label">
+                            <span>Practising</span>
+                            <span>65%</span>
+                        </div>
+
+                        <div class="progress">
+                            <div class="progress-bar" style="--level: 65%"></div>
+                        </div>
+                    </article>
+
+                    <article class="skill-card">
+                        <div class="card-icon">🐍</div>
+                        <h3>Python</h3>
+                        <p>Learning programming basics and problem-solving.</p>
+
+                        <div class="skill-label">
+                            <span>Learning</span>
+                            <span>50%</span>
+                        </div>
+
+                        <div class="progress">
+                            <div class="progress-bar" style="--level: 50%"></div>
+                        </div>
+                    </article>
+
+                    <article class="skill-card">
+                        <div class="card-icon">🤖</div>
+                        <h3>AI &amp; DS</h3>
+                        <p>Exploring the basic ideas behind artificial intelligence and data science.</p>
+
+                        <div class="skill-label">
+                            <span>Exploring</span>
+                            <span>35%</span>
+                        </div>
+
+                        <div class="progress">
+                            <div class="progress-bar" style="--level: 35%"></div>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects section -->
+        <section class="section" id="projects-section">
+            <div class="container">
+
+                <div class="section-heading">
+                    <p class="eyebrow">PRACTICE AND CREATE</p>
+                    <h2>My Projects 💻</h2>
+                    <p>Small project ideas that help me practise new concepts.</p>
+                </div>
+
+                <div class="projects-grid">
+
+                    <article class="project-card">
+                        <div class="card-icon">🌐</div>
+                        <span class="project-number">PROJECT 01</span>
+                        <h3>Personal Portfolio</h3>
+                        <p>
+                            A personal website to introduce myself, share my
+                            interests, and display my work.
+                        </p>
+
+                        <div class="tags">
+                            <span class="tag">HTML</span>
+                            <span class="tag">CSS</span>
+                        </div>
+                    </article>
+
+                    <article class="project-card">
+                        <div class="card-icon">🎮</div>
+                        <span class="project-number">PROJECT 02</span>
+                        <h3>Fun Quiz</h3>
+                        <p>
+                            A quiz website concept with questions about science,
+                            nature, technology, and general knowledge.
+                        </p>
+
+                        <div class="tags">
+                            <span class="tag">HTML</span>
+                            <span class="tag">CSS</span>
+                        </div>
+                    </article>
+
+                    <article class="project-card">
+                        <div class="card-icon">🌱</div>
+                        <span class="project-number">PROJECT 03</span>
+                        <h3>Go Green</h3>
+                        <p>
+                            A website idea sharing simple ways students can
+                            help protect the environment.
+                        </p>
+
+                        <div class="tags">
+                            <span class="tag">Web Design</span>
+                            <span class="tag">CSS</span>
+                        </div>
+                    </article>
+
+                    <article class="project-card">
+                        <div class="card-icon">💰</div>
+                        <span class="project-number">PROJECT 04</span>
+                        <h3>Budget Planner</h3>
+                        <p>
+                            A design concept to help students understand
+                            spending, savings, and budgeting.
+                        </p>
+
+                        <div class="tags">
+                            <span class="tag">UI Design</span>
+                            <span class="tag">HTML</span>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+        <!-- Achievements section -->
+        <section class="section" id="achievements-section">
+            <div class="container">
+
+                <div class="section-heading">
+                    <p class="eyebrow">MY LEARNING JOURNEY</p>
+                    <h2>Achievements 🏆</h2>
+                    <p>Celebrating the progress I make along the way.</p>
+                </div>
+
+                <div class="timeline">
+
+                    <article class="timeline-card">
+                        <h3>🌐 Built My First Website</h3>
+                        <p>Created my first webpage using HTML and basic CSS.</p>
+                        <small>MILESTONE 01</small>
+                    </article>
+
+                    <article class="timeline-card">
+                        <h3>💻 Practised Coding</h3>
+                        <p>Worked on beginner coding exercises to improve logical thinking.</p>
+                        <small>MILESTONE 02</small>
+                    </article>
+
+                    <article class="timeline-card">
+                        <h3>🎨 Designed My Portfolio</h3>
+                        <p>Practised arranging content using Flexbox and CSS Grid.</p>
+                        <small>MILESTONE 03</small>
+                    </article>
+
+                    <article class="timeline-card">
+                        <h3>🚀 My Next Goal</h3>
+                        <p>Learn more JavaScript and build interactive projects.</p>
+                        <small>COMING SOON</small>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact section -->
+        <section class="section" id="contact-section">
+            <div class="container">
+
+                <div class="section-heading">
+                    <p class="eyebrow">LET'S CONNECT</p>
+                    <h2>Contact Me ✉️</h2>
+                    <p>Have an idea or want to talk about technology? Say hello!</p>
+                </div>
+
+                <div class="contact-layout">
+
+                    <div class="contact-info">
+                        <h3>Get in Touch</h3>
+
+                        <p>
+                            📧 Email:
+                            <a href="mailto:adityachauhan5508@gmail.com">
+                                adityachauhan5508@gmail.com
+                            </a>
+                        </p>
+
+                        <p>📍 Location: Gurugram, Haryana</p>
+                        <p>💡 Interest: Learning and building projects</p>
+
+                        <p>
+                            I enjoy meeting people who love learning,
+                            building, and sharing ideas.
+                        </p>
+                    </div>
+
+                    <form class="contact-form" action="mailto:adityachauhan5508@gmail.com" method="post"
+                        enctype="text/plain">
+                        <h3>Send a Message</h3>
+
+                        <label for="name">Your Name</label>
+                        <input type="text" id="name" name="name" placeholder="Enter your name" required>
+
+                        <label for="email">Your Email</label>
+                        <input type="email" id="email" name="email" placeholder="Enter your email" required>
+
+                        <label for="message">Your Message</label>
+                        <textarea id="message" name="message" placeholder="Write your message..." required></textarea>
+
+                        <button class="button button-primary" type="submit">
+                            Send Message ✉️
+                        </button>
+                    </form>
+
+                </div>
+
+                <p style="color: var(--muted); font-size: 13px; margin-top: 18px;">
+                    Note: This sample form opens the visitor's email application.
+                    A working online form needs a form service or a backend.
+                </p>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+
+        <div>
+            <a href="#top" class="logo">Aditya.dev</a>
+            <p>Turning ideas into reality.</p>
+        </div>
+
+        <p>Made with HTML &amp; CSS | © 2026 Aditya Chauhan</p>
+
+        <a href="#top" id="back-to-top">Back to Top ↑</a>
+
+    </footer>
+
+</body>
+
+</html>
